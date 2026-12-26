@@ -8,6 +8,10 @@ from romaji import romaji,cap
 W=os.path.expanduser('~/work/')
 d=json.load(open(W+'dict0005.json')); K={a:b for a,b,c in d if a}
 over=json.load(open(W+'people_en.json')) if os.path.exists(W+'people_en.json') else {}
+OWN=dict(l.rstrip('\n').split('=',1) for l in open(W+'owners_en.txt',encoding='utf-8') if l[0]!='#')
+def owncut(e):  # owner name fields hold 16 letters each: cut long names at a space, not inside a word
+    k=e.rfind(b' ',0,17) if len(e)>16 else 16
+    return (e[:k],e[k:]) if k>0 and len(e)-k<=16 else (e[:16],e[16:32])
 def iskata(s): return all('゠'<=c<='ヿ' or c=='・' for c in s)
 def rom(k): return ' '.join(cap(romaji(x)) for x in k.split('・') if x)
 KK={k:v for k,v in K.items() if v and len(k)>=2}
@@ -101,9 +105,9 @@ def build():
             else: e=None
             if e is not None: e=pre+lead+e; FALL.append(e) if ' ' not in e and re.search(r'[\u4e00-\u9fff]',j1+j2) else None
             if e is None: bad.append((j1,j2,R1,R2)); continue
-            e=(e+suf).encode('ascii')
+            e=OWN.get(j1+j2,e+suf).encode('ascii')
             pairs[(j1,j2)]=e.decode()
-            for off,b,orig in ((a,e[:16],s1),(a+17,e[16:32],s2)):
+            for off,b,orig in zip((a,a+17),owncut(e),(s1,s2)):
                 P.append((i,off,b+b'\0'*(17-len(b))))
             continue
         if j1 in ('子孫知','子孫牧'): e1,e2=('Heir' if j1=='子孫知' else 'Heir Farm'),(' #'+m.group(1) if m else '')

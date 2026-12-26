@@ -1,7 +1,8 @@
 # WP10 translation workflow (as of 2026-11-21)
 ## Data (DATA.UNB) - all via `timeout 175 python3 ~/tools/unbapply.py`
 Applies every ~/work/unb_patches_*.json (in-place) + relocates race-name tables (racebuild.go: entries 244/504/573) to end of DATA.UNB and writes mod DATA.UNH.
-- people: pplbuild.py -> unb_patches_people.json (people_en.json manual katakana; kalign.py splits kanji names)
+- people: pplbuild.py -> unb_patches_people.json (people_en.json manual katakana; kalign.py splits kanji names; owners_en.txt = whole owner names (JP=English) that override the automatic split/romaji)
+Real owner names + silks: translations/owners_real.tsv -> `realowners.py ~/work translations/owners_real.tsv ~/work/unb_patches_real.json` (run after ownfix.py, before unbapply_pc.py). Owner of a horse: 6261x52 tables, 14 bits at byte 20 bit 2 (0-47 = club, else owner row + 48). Owner +16/+18 and club +44/+46 = real horse-name prefix word ids.
 - lines: sire lines; racehist: 0562 legend races; course: coursebuild.py (0491 course names/notes, course_en.txt)
 - stud: studbuild.py (38x204 stud farms); fame: famebuild.py (105x1108 family mares + 237x32 surname list)
 - races: race_en.json (2781 names, r1-r4.txt) -> racebuild.py (long/short/tiny 6-byte)
