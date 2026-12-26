@@ -1,5 +1,5 @@
-# translations/owners_real.tsv -> unb_patches_real.json: real owner names and racing silks (runs after ownfix.py).
-# usage: realowners.py <folder with unb3/*.bin> <owners_real.tsv> <out.json>     realowners.py test
+# translations/owners_real.tsv + jockeys_real.tsv -> unb_patches_real.json: real names, readings and racing silks (runs after ownfix.py).
+# usage: realowners.py <folder with unb3/*.bin> <out.json> <list.tsv>...     realowners.py test
 # Club names over 12 letters show up blank in Edit Mode (11 is fine, 12 not tried), so 11 is the limit here.
 # Silk bytes: owner (72B) +3 sleeve colours, +4 body colours, bits 66-70 sleeve pattern, 71-75 body pattern
 #             club (140B) +3 sleeve colours, +7 body colours, bits 207-211 sleeve pattern, 212-216 body pattern
@@ -35,9 +35,12 @@ def put(r,k):
     s,b,ps,pb=LAY[len(r)]; r=bytearray(r); r[b]=k[0]|k[1]<<4; r[s]=k[3]|k[4]<<4
     v=int.from_bytes(r,'little')&~(31<<pb)&~(31<<ps)|k[2]<<pb|k[5]<<ps
     return v.to_bytes(len(r),'little')
-def cut(e):  # two fields of 16 letters, second one starts with the space
-    k=e.rfind(' ',0,17) if len(e)>16 else 16
-    assert k>0 and len(e)-k<=16,e
+# table size -> id prefix, offset of the two name fields, of the two reading fields
+TAB={(4501,72):('',(20,37),(54,63)),(49,140):('C',(48,65),(82,91)),(2047,56):('J',(4,21),(38,47))}
+def cut(e,split):  # two fields of 16 letters, second one starts with the space; split = surname and given name have their own box
+    k=e.rfind(' ') if split else e.rfind(' ',0,17) if len(e)>16 else 16
+    if k<0: k=16
+    assert 0<k<=16 and len(e)-k<=16,e
     return e[:k],e[k:]
 def test():
     f=lambda t:(lambda k:(COL[k[0]],COL[k[1]],BP[k[2]],COL[k[3]],COL[k[4]],SL[k[5]]))(parse(t))
@@ -50,29 +53,30 @@ def test():
     assert f('赤，緑袖赤一本輪')==('赤','赤','なし','緑','赤','一本輪')                 # Ruffian
     r=bytes(range(140)); k=parse('黄，赤袖，水色二本輪')
     for n in (72,140): assert get(put(r[:n],k))==k and put(put(r[:n],k),get(r[:n]))==r[:n]
+    assert cut('Yasuda Takayuki','J')==('Yasuda',' Takayuki') and cut('Kaneko Makoto Holdings','C')==('Kaneko Makoto',' Holdings')
+    assert cut('Big','C')==('Big','') and cut('Oshiro Keizo','')==('Oshiro Keizo','')
     print('ok')
-def main(src,tsv,out):
-    L=[l.rstrip('\n').split('\t') for l in open(tsv,encoding='utf-8') if l.strip() and l[0]!='#']; P=[]
+def main(src,out,*tsv):
+    L=[l.rstrip('\n').split('\t') for f in tsv for l in open(f,encoding='utf-8') if l.strip() and l[0]!='#']; P=[]
     z=lambda b:b.split(b'\0')[0].decode('cp932')
     F=lambda s,n:(s.encode('ascii')+b'\0'*(n-len(s))).hex()
     for p in sorted(glob.glob(src+'/unb3/*.bin')):
         d=open(p,'rb').read(); i=int(os.path.basename(p)[:4])
         size=struct.unpack_from('<II',d,4) if d[:4]==b'8MAG' else 0
-        if size not in ((4501,72),(49,140)): continue
-        club=size[1]==140
+        if size not in TAB: continue
+        pre,(n1,n2),rd=TAB[size]
         for id_,old,real,en,read,silk,*_ in L:
-            if (id_[0]=='C')!=club: continue
-            a=12+size[1]*int(id_.lstrip('C')); r=d[a:a+size[1]]
-            n1,n2=(48,65) if club else (20,37); co=z(r[100:114]) if club else ''
+            if re.match('[A-Z]?',id_)[0]!=pre: continue
+            a=12+size[1]*int(id_.lstrip('CJ')); r=d[a:a+size[1]]; co=z(r[100:114]) if pre=='C' else ''
             assert old==(co or z(r[n1:n1+17])+z(r[n2:n2+17])),(i,id_,old)
             if en!='-':
                 if co: assert len(en)<12,en; P.append([i,a+100,F(en,30)])
-                else: x,y=cut(en); P+=[[i,a+n1,F(x,17)],[i,a+n2,F(y,17)]]
+                else: x,y=cut(en,pre); P+=[[i,a+n1,F(x,17)],[i,a+n2,F(y,17)]]
             if read!='-':
-                for k,x in zip((82,91) if club else (54,63),(read+'|').split('|')):
+                for k,x in zip(rd,(read+'|').split('|')):
                     assert len(x)<9,read; P.append([i,a+k,(enc_kana(x)+b'\0'*(9-len(x))).hex()])
             if silk!='-':
                 q=put(r,parse(silk)); s,b,ps,pb=LAY[size[1]]
                 P+=[[i,a+k,q[k:k+1].hex()] for k in sorted({s,b,*range(ps//8,(pb+4)//8+1)})]
-    json.dump(P,open(out,'w')); print(len(L),'owners',len(P),'patches')
+    json.dump(P,open(out,'w')); print(len(L),'people',len(P),'patches')
 if __name__=='__main__': test() if sys.argv[1:]==['test'] else main(*sys.argv[1:])
