@@ -1,9 +1,11 @@
 # translations/owners_real.tsv -> unb_patches_real.json: real owner names and racing silks (runs after ownfix.py).
 # usage: realowners.py <folder with unb3/*.bin> <owners_real.tsv> <out.json>     realowners.py test
+# Club names over 12 letters show up blank in Edit Mode (11 is fine, 12 not tried), so 11 is the limit here.
 # Silk bytes: owner (72B) +3 sleeve colours, +4 body colours, bits 66-70 sleeve pattern, 71-75 body pattern
 #             club (140B) +3 sleeve colours, +7 body colours, bits 207-211 sleeve pattern, 212-216 body pattern
 #             colour byte = base | pattern colour<<4. Orders below are the ones in the exe.
 import sys,re,json,struct,glob,os
+from hk import enc_kana
 COL='白 桃 赤 黄 緑 水色 青 薄紫 紫 海老 茶 鼠 黒'.split()
 BP='なし 一本輪 二本輪 三本輪 菱山形 山形一本輪 山形二本輪 鋸歯形 襷 十字襷 帯 縦縞 格子 元禄 ダイヤモンド うろこ 星散 井桁 玉霰 蛇目 銭形'.split()
 SL='なし 一本輪 二本輪 三本輪 菱山形 山形一本輪 山形二本輪 鋸歯形 鋸歯形一本輪 鋸歯形二本輪 縦縞 格子 元禄 ダイヤモンド うろこ 星散 井桁 玉霰 蛇目 銭形'.split()
@@ -58,14 +60,17 @@ def main(src,tsv,out):
         size=struct.unpack_from('<II',d,4) if d[:4]==b'8MAG' else 0
         if size not in ((4501,72),(49,140)): continue
         club=size[1]==140
-        for id_,old,real,en,silk,*_ in L:
+        for id_,old,real,en,read,silk,*_ in L:
             if (id_[0]=='C')!=club: continue
             a=12+size[1]*int(id_.lstrip('C')); r=d[a:a+size[1]]
             n1,n2=(48,65) if club else (20,37); co=z(r[100:114]) if club else ''
             assert old==(co or z(r[n1:n1+17])+z(r[n2:n2+17])),(i,id_,old)
             if en!='-':
-                if co: assert len(en)<16; P.append([i,a+100,F(en,30)])
+                if co: assert len(en)<12,en; P.append([i,a+100,F(en,30)])
                 else: x,y=cut(en); P+=[[i,a+n1,F(x,17)],[i,a+n2,F(y,17)]]
+            if read!='-':
+                for k,x in zip((82,91) if club else (54,63),(read+'|').split('|')):
+                    assert len(x)<9,read; P.append([i,a+k,(enc_kana(x)+b'\0'*(9-len(x))).hex()])
             if silk!='-':
                 q=put(r,parse(silk)); s,b,ps,pb=LAY[size[1]]
                 P+=[[i,a+k,q[k:k+1].hex()] for k in sorted({s,b,*range(ps//8,(pb+4)//8+1)})]
