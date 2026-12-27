@@ -1,45 +1,45 @@
 # Real owners behind the game's fictional ones; names, silks and ids from db.netkeiba.com. Read by tools/realowners.py
-# id (row in the 4501x72 table, C = 49x140 club table), game name, real name, English name (- = keep; club names max 11 letters), katakana reading (surname|given, max 8 each), silk (- = keep), netkeiba owner id, a horse of theirs, note
+# id (row in the 4501x72 table, C = 49x140 club table), game name, real name, English name (- = keep; club names max 11 letters, then | and the club's representative), katakana reading (surname|given, max 8 each), silk (- = keep), netkeiba owner id, a horse of theirs, note
 # Rows added after the first 98: found by horse prefix AND by the game name being a play on the real one; their readings are the usual reading of the kanji, not looked up
-C7	キルト	シルクレーシング	Silk Racing	シルク|レーシング	水色，赤玉霰，袖赤一本輪	o_4EVBJzTEF0d	シルクジャスティス	
-C8	アルファン	サラブレッドクラブ・ラフィアン	Ruffian	ラフィアン	赤，緑袖赤一本輪	o_4EVRJzTEF0d	マイネルマックス	
-C9	安部伊知朗	阿部雅英	Abe Masahide	アベ|マサヒデ	白，青二本輪	o_0ERRBTTEFEN	ヒシイグアス	
+C7	キルト	シルクレーシング	Silk Racing|Abe Yukiya	シルク|レーシング	水色，赤玉霰，袖赤一本輪	o_4EVBJzTEF0d	シルクジャスティス	
+C8	アルファン	サラブレッドクラブ・ラフィアン	Ruffian|Okada Shigeyuki	ラフィアン	赤，緑袖赤一本輪	o_4EVRJzTEF0d	マイネルマックス	
+C9	安部伊知朗	阿部雅一郎	Abe Masaichiro	アベ|マサイチロウ	白，青二本輪	o_0ERRBTTEFEN	ヒシイグアス	
 C10	伊井秋一	伊達秀和	Date Hidekazu	ダテ|ヒデカズ	紫，赤山形二本輪，袖赤縦縞	o_8EVjFTTEFEM	パーシャンボーイ	
 C11	今路典英	山路秀則	Yamaji Hidenori	ヤマジ|ヒデノリ	桃，紫山形一文字	o_0ERrdXTEFUe	ナリタブライアン	
 C12	臼井洋寿	臼田浩義	Usuda Hiroyoshi	ウスダ|ヒロヨシ	紫，白鋸歯形	o_4ERNdXTEFkM	スペシャルウィーク	no prefix: matched by name pun and sawtooth silk
 C13	米坂光	近藤利一	Kondo Riichi	コンドウ|リイチ	水色，白袖，青鋸歯形	o_0kerRTTEFUe	アドマイヤベガ	
 C14	垣園唯継	竹園正繼	Takezono Masatsugu	タケゾノ|マサツグ	桃，緑一本輪，袖黄縦縞	o_0keVJTTEFUe	テイエムオペラオー	
-C15	若月裕行	金子真人ホールディングス	Kaneko Makoto Holdings	カネコマコト|ホールディングス	黒，青袖，黄鋸歯形	o_4keBRzTEF0d	ディープインパクト	
-C16	神田正弘	さくらコマース	Sakura Commerce	サクラ|コマース	桃，白一本輪，桃袖	o_0ERFVzTEF0d	サクラバクシンオー	
-C17	菊田啓一	ビッグ	Big	ビッグ	桃，白縦縞，袖白三本輪	o_4EVZRzTEF0d	ビッグサンデー	
-C18	北川靖	西川光一	Nishikawa Koichi	ニシカワ|コウイチ	黄，黒襷，黒袖	o_4kaJVTTEF0M	カフェファラオ	
+C15	若月裕行	金子真人	Kaneko Makoto	カネコ|マコト	黒，青袖，黄鋸歯形	o_4keBRzTEF0d	ディープインパクト	registered as 金子真人ホールディングス
+C16	神田正弘	全尚烈	Jeon Sangyeol	ジョン|サンリョウ	桃，白一本輪，桃袖	o_0ERFVzTEF0d	サクラバクシンオー	registered as さくらコマース
+C17	菊田啓一	朴昌玉	Park Changok	パク|チャンオク	桃，白縦縞，袖白三本輪	o_4EVZRzTEF0d	ビッグサンデー	registered as ビッグ
+C18	北川靖	西川清	Nishikawa Kiyoshi	ニシカワ|キヨシ	黄，黒襷，黒袖	o_4kaJVTTEF0M	カフェファラオ	registered as 西川光一
 C19	酒井英臣	前田幸治	Maeda Koji	マエダ|コウジ	水色，赤十字襷，赤袖水色一本輪	o_8EVRRTTEFkM	ビリーヴ	
-C20	ジャパンＲ	サンデーレーシング	Sunday R	サンデー|レーシング	黒，赤十字襷，袖黄縦縞	226800	クロワデュノール	
-C21	安平ＲＨ	社台レースホース	Shadai RH	シャダイ|レースホース	黄，黒縦縞，袖青一本輪	o_4ERFFzTEF0d	マスカレードボール	
-C22	駿馬ＨＣ	友駿ホースクラブ	Yushun HC	ユウシュン|ホースクラブ	青，赤袖，白三本輪	o_0keJh3TEF0d	エスポワールシチー	
-C23	大河ＲＣ	大樹ファーム	Taiki Farm	タイキ|ファーム	緑，白星散，袖白縦縞	o_4EVNJzTEF0d	タイキシャトル	
-C24	瀬川トシ子	メジロ牧場	Mejiro Farm	メジロ|ボクジョウ	白，緑一本輪，袖緑縦縞	498800	メジロブライト	
+C20	ジャパンＲ	サンデーレーシング	Sunday R|Yoshida Shunsuke	サンデー|レーシング	黒，赤十字襷，袖黄縦縞	226800	クロワデュノール	
+C21	安平ＲＨ	社台レースホース	Shadai RH|Yoshida Haruya	シャダイ|レースホース	黄，黒縦縞，袖青一本輪	o_4ERFFzTEF0d	マスカレードボール	
+C22	駿馬ＨＣ	友駿ホースクラブ	Yushun HC|Shioiri Kazuhiro	ユウシュン|ホースクラブ	青，赤袖，白三本輪	o_0keJh3TEF0d	エスポワールシチー	
+C23	大河ＲＣ	大樹レーシングクラブ	Taiki RC|Akazawa Yoshiki	タイキ|レーシングクラブ	緑，白星散，袖白縦縞	o_4EVNJzTEF0d	タイキシャトル	registered as 大樹ファーム
+C24	瀬川トシ子	北野ミヤ	Kitano Miya	キタノ|ミヤ	白，緑一本輪，袖緑縦縞	498800	メジロブライト	registered as メジロ牧場
 C25	土田寛	土井肇	Doi Hajime	ドイ|ハジメ	水色，袖赤三本輪	o_0keJVTTEFEM	ヤマニンゼファー	
 C26	西谷雅好	西山正行	Nishiyama Masayuki	ニシヤマ|マサユキ	黄，紫三本輪，白袖	o_0keNJTTEFUM	ニシノフラワー	own page has no silk: taken from 西山茂行
-C27	ひだかＣＯ	ヒダカ・ブリーダーズ・ユニオン	Hidaka BU	ヒダカブリーダー|ズユニオン	緑，赤襷，赤袖白一本輪	o_4EVRNzTEF0d	ブライトオンベイス	
+C27	ひだかＣＯ	ヒダカ・ブリーダーズ・ユニオン	Hidaka BU|Fujiwara Goro	ヒダカブリーダー|ズユニオン	緑，赤襷，赤袖白一本輪	o_4EVRNzTEF0d	ブライトオンベイス	
 C28	平山裕	平井豊光	Hirai Toyomitsu	ヒライ|トヨミツ	赤，黒縦縞，黒袖黄一本輪	o_8EVVhXTEFUM	エイシンプレストン	own page has no silk: taken from 栄進堂
-C29	藤川浩一	トウショウ産業	Tosho Sangyo	トウショウ|サンギョウ	海老，黄ダイヤモンド，紫袖	o_0ERjRzTEF0d	スイープトウショウ	
+C29	藤川浩一	藤田衛成	Fujita Eisei	フジタ|エイセイ	海老，黄ダイヤモンド，紫袖	o_0ERjRzTEF0d	スイープトウショウ	registered as トウショウ産業
 C30	細山万寿美	細川益男	Hosokawa Masuo	ホソカワ|マスオ	赤，青二本輪，青袖赤二本輪	o_8ERBlXTEFUM	マチカネフクキタル	
 C31	松尾政樹	松岡正雄	Matsuoka Masao	マツオカ|マサオ	桃，白袖，青三本輪	o_8ERBBTTEFEe	インターグロリア	
 C32	松前敏夫	松本好雄	Matsumoto Yoshio	マツモト|ヨシオ	青，桃襷，桃袖	o_4EVJpXTEFUM	メイショウサムソン	own page has no silk: taken from 松本好隆
 C33	山村真次	山本慎一	Yamamoto Shinichi	ヤマモト|シンイチ	水色，赤袖，黄二本輪	o_4kaBpXTEFke	エリモジョージ	
 C34	吉野克紀	吉田勝己	Yoshida Katsumi	ヨシダ|カツミ	黄，赤縦縞，黒袖	o_4kerdXTEFUM	ジャングルポケット	
 C35	吉野輝文	吉田照哉	Yoshida Teruya	ヨシダ|テルヤ	黄，黒縦縞，赤袖	o_4keVRTTEFUM	スクリーンヒーロー	
-C36	吉村禎生	ラッキーフィールド	Lucky Field	ラッキー|フィールド	黄，青一本輪，青袖	o_0ERnBzTEF0d	エアグルーヴ	
-C37	和賀隆人	シンボリ牧場	Symboli Farm	シンボリ|ボクジョウ	緑，白襷，袖赤一本輪	o_4ERNh3TEF0d	シンボリルドルフ	
+C36	吉村禎生	吉原毎文	Yoshihara Tsunebumi	ヨシハラ|ツネブミ	黄，青一本輪，青袖	o_0ERnBzTEF0d	エアグルーヴ	registered as ラッキーフィールド
+C37	和賀隆人	和田孝弘	Wada Takahiro	ワダ|タカヒロ	緑，白襷，袖赤一本輪	o_4ERNh3TEF0d	シンボリルドルフ	registered as シンボリ牧場
 C38	渡部武雄	渡辺孝男	Watanabe Takao	ワタナベ|タカオ	黄，赤袖，水色二本輪	021005	アグネスタキオン	
-C39	スマイルＦ	キャロットファーム	Carrot Farm	キャロット|ファーム	緑，白二本輪，白袖赤一本輪	o_4ERnJzTEF0d	ヘデントール	
+C39	スマイルＦ	キャロットファーム	Carrot Farm|Takahashi Fujiya	キャロット|ファーム	緑，白二本輪，白袖赤一本輪	o_4ERnJzTEF0d	ヘデントール	
 C40	島沢卓弥	島川隆哉	Shimakawa Takaya	シマカワ|タカヤ	緑，青菱山形，青袖	o_0kajdXTEFkM	トーセンジョーダン	
 C41	外村吉規	内村正則	Uchimura Masanori	ウチムラ|マサノリ	白，青山形一本輪，桃袖	o_4karFTTEFEM	トウカイテイオー	
 C42	山県紘一	里見治	Satomi Hajime	サトミ|ハジメ	緑，黄菱山形，袖黄縦縞	o_4kerdXTE1Ee	サトノダイヤモンド	
-C43	名取祐	ダノックス	Danox	ダノックス	白，赤一本輪，赤袖白一本輪	o_4kaFVzTEF0d	ダノンプレミアム	
-C44	ダービーＣ	Ｇ１レーシング	G1 Racing	ジーワン|レーシング	黒，赤襷，袖赤一本輪	o_8ERBRzTEF0d	ペルシアンナイト	
-C45	最強ＨＣ	東京ホースレーシング	Tokyo HR	トウキョウホース|レーシング	赤，白星散，袖白一本輪	o_0EVnd3TEF0d	レッドディザイア	
+C43	名取祐	野田順弘	Noda Masahiro	ノダ|マサヒロ	白，赤一本輪，赤袖白一本輪	o_4kaFVzTEF0d	ダノンプレミアム	registered as ダノックス
+C44	ダービーＣ	Ｇ１レーシング	G1 Racing|Yoshida Masashi	ジーワン|レーシング	黒，赤襷，袖赤一本輪	o_8ERBRzTEF0d	ペルシアンナイト	
+C45	最強ＨＣ	東京ホースレーシング	Tokyo HR|Nishikawa Tetsu	トウキョウホース|レーシング	赤，白星散，袖白一本輪	o_0EVnd3TEF0d	レッドディザイア	
 1	タマノ	タマモ	Tamamo	タマモ	水色，赤二本輪，赤袖	o_4EVFFzTEF0d	タマモクロス	
 2	金井朋章	大城敬三	Oshiro Keizo	オオシロ|ケイゾウ	青，白一本輪，白袖	o_4EVnNTTEFEN	ダイワスカーレット	
 3	中沢勲	関口房朗	Sekiguchi Fusao	セキグチ|フサオ	赤，袖黄一本輪，黄鋸歯形	o_0ERVJTTEFUe	フサイチコンコルド	
@@ -254,7 +254,7 @@ C45	最強ＨＣ	東京ホースレーシング	Tokyo HR	トウキョウホー�
 375	原出章	原田亨	Harada Toru	ハラダ|トオル	-	o_4EVjlXTEFEM	カリスタホーク	
 378	清田幸乃介	清水勇之助	Shimizu Yunosuke	シミズ|ユウノスケ	白，桃井桁，桃袖	o_0ERVdXTEFUM	ユウミロク	
 380	本八女道夫	早乙女光男	Saotome Mitsuo	サオトメ|ミツオ	青，赤菱山形，青袖	o_4keVdXTEFUN	トチノニシキ	
-381	谷山牧場	谷川牧場	Tanigawa Farm	タニガワ|ボクジョウ	緑，赤一文字	o_0kerRzTEF0d	キャニオンジュノー	
+381	谷山牧場	谷川牧場	Tanikawa Farm	タニカワ|ボクジョウ	緑，赤一文字	o_0kerRzTEF0d	キャニオンジュノー	
 384	長村洋一	中村雄二	Nakamura Yuji	ナカムラ|ユウジ	赤，黄袖，白鋸歯形	o_0ERNFTTEFEM	フタバハヤテ	
 388	坂西嶋雄	坂東島繁藤	Bandojima Shigefuji	バンドウジマ|シゲフジ	海老，黄襷	240009	マルシゲファイター	silk read from netkeiba's picture
 391	清田貴教	清水義徳	Shimizu Yoshinori	シミズ|ヨシノリ	青，赤縦縞，袖赤三本輪	o_4keJRTTE1ke	ヨシノイースター	

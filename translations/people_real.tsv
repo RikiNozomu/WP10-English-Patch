@@ -629,7 +629,7 @@ J948	入船慶一郎	吉岡辰弥	Yoshioka Tatsuya	ヨシオカ|タツヤ	-	-
 J949	戸井拓真	鈴木慎太郎	Suzuki Shintaro	スズキ|シンタロウ	-	-		
 J950	伊西浩幸	杉山晴紀	Sugiyama Haruki	スギヤマ|ハルキ	-	-		
 J951	桐野房之助	辻哲英	Tsuji Tetsuhide	ツジ|テツヒデ	-	-		
-J952	栗林千賀雄	小林真也	Kobayashi Shinya	コバヤシ|シンヤ	-	-		one list says 辻野泰之
+J952	栗林千賀雄	辻野泰之	Tsujino Yasuyuki	ツジノ|ヤスユキ	-	-		born 1981 in the game data, 小林真也 would be 1980
 J953	海道修	奥村武	Okumura Takeshi	オクムラ|タケシ	-	-		
 J954	波多野樹	中村直也	Nakamura Naoya	ナカムラ|ナオヤ	-	-		
 J955	岡崎宏太	上原佑紀	Uehara Yuki	ウエハラ|ユウキ	-	-		
@@ -727,3 +727,35 @@ J1210	設楽邦夫	田口光雄	Taguchi Mitsuo	タグチ|ミツオ	-	-		only the
 J1211	石本秀喜	小野留嘉	Ono Tomeyoshi	オノ|トメヨシ	-	-		only the WP10 2026 list has this one
 J1212	東元薫	稗田善彦	Hieda Yoshihiko	ヒエダ|ヨシヒコ	-	-		only the WP10 2026 list has this one
 J1213	藤本舞香	前川恭子	Maekawa Kyoko	マエカワ|キョウコ	-	-		only the WP10 2026 list has this one
+J362	ミルコデムーロ	ミルコ・デムーロ	Mirco Demuro	ミルコ|デムーロ	-	-		
+J577	ヨーゼフオクスリー	トム・クウィリー	Tom Queally	トム|クウィリー	-	-		other lists disagree: morichan.com followed
+J573	ルーサーズーリ	リチャード・ヒューズ	Richard Hughes	リチャード|ヒューズ	-	-		other lists disagree: morichan.com followed
+J568	ロイリクーン	レイ・コクレーン	Ray Cochrane	レイ|コクレーン	-	-		other lists disagree: morichan.com followed
+J587	ジュールボデュワ	ダヴィ・ボニヤ	Davy Bonilla	ダヴィ|ボニヤ	-	-		other lists disagree: morichan.com followed
+J597	メアリーロベン	アメリー・フーロン	Amelie Foulon	アメリー|フーロン	-	-		other lists disagree: morichan.com followed
+J1182	カナトセリコフ	レネ・ピーヒュレク	Rene Piechulek	レネ|ピーヒュレク	-	-		other lists disagree: morichan.com followed
+J525	フロイドオリエッタ	ジェイミー・セリオット	Jamie Theriot	ジェイミー|セリオット	-	-		other lists disagree: morichan.com followed
+J535	ジムジャロー	ジェレミー・ローズ	Jeremy Rose	ジェレミー|ローズ	-	-		other lists disagree: morichan.com followed
+J521	ロレンソスペラ	パコ・ロペス	Paco Lopez	パコ|ロペス	-	-		other lists disagree: morichan.com followed
+J517	アンソニーチーマス	ウィリー・マルティネス	Willie Martinez	ウィリー|マルティネス	-	-		other lists disagree: morichan.com followed
+J496	セサールトスカロ	エディー・カストロ	Eddie Castro	エディー|カストロ	-	-		other lists disagree: morichan.com followed
+J536	マヌエルトスカロ	ハビエル・カステリャーノ	J. Castellano	ハビエル|カステリャーノ	-	-		other lists disagree: morichan.com followed
+J511	オーウェンネピ	マリオ・ピノ	Mario Pino	マリオ|ピノ	-	-		other lists disagree: morichan.com followed
+J502	エドムンドノソ	サンチャゴ・ソト	Santiago Soto	サンチャゴ|ソト	-	-		other lists disagree: morichan.com followed
+J532	テッドブーベ	ラッセル・ベイズ	Russell Baze	ラッセル|ベイズ	-	-		other lists disagree: morichan.com followed
+J501	ピーターラセーゾ	ジョン・セラーズ	John Sellers	ジョン|セラーズ	-	-		other lists disagree: morichan.com followed
+J492	アダムルウィス	リック・ウィルソン	Rick Wilson	リック|ウィルソン	-	-		other lists disagree: morichan.com followed
+J537	レイモンロードレス	デビッド・フローレス	David Flores	デビッド|フローレス	-	-		other lists disagree: morichan.com followed
+J539	ロランドロベルト	カルヴィン・ボレル	Calvin Borel	カルヴィン|ボレル	-	-		other lists disagree: morichan.com followed
+J1118	チャールズアンダーソン	ニッキー・ヘンダーソン	Nicky Henderson	ニッキー|ヘンダーソン	-	-		other lists disagree: morichan.com followed
+J1114	ガスノンダップ	エドワード・ダンロップ	Edward Dunlop	エドワード|ダンロップ	-	-		other lists disagree: morichan.com followed
+J1119	ゲイブハイウェイ	リチャード・フェイヒー	Richard Fahey	リチャード|フェイヒー	-	-		other lists disagree: morichan.com followed
+J1123	マイケルマハンド	ジョン・ハモンド	John Hammond	ジョン|ハモンド	-	-		other lists disagree: morichan.com followed
+J1127	フィリップジッヘス	デジー・ヒューズ	Dessie Hughes	デジー|ヒューズ	-	-		other lists disagree: morichan.com followed
+J1135	マリウスツンシュ	アンドレアス・シュッツ	Andreas Schutz	アンドレアス|シュッツ	-	-		other lists disagree: morichan.com followed
+J1141	ジョシュホーガン	ジャンピエール・ゴーヴァン	J-P Gauvin	ジャンピエール|ゴーヴァン	-	-		other lists disagree: morichan.com followed
+J1140	ジェロームロワリエ	ジェローム・レニエ	Jerome Reynier	ジェローム|レニエ	-	-		other lists disagree: morichan.com followed
+J1082	レナードディーハー	イーオイン・ハーティー	Eoin Harty	イーオイン|ハーティー	-	-		other lists disagree: morichan.com followed
+J1103	ディックドーロ	ウェスリー・ウォード	Wesley Ward	ウェスリー|ウォード	-	-		other lists disagree: morichan.com followed
+J1094	ビルドイヘリー	フランク・ホワイトリー	Frank Whiteley	フランク|ホワイトリー	-	-		other lists disagree: morichan.com followed
+J1083	エドワードレアックス	イアン・ウィルクス	Ian Wilkes	イアン|ウィルクス	-	-		other lists disagree: morichan.com followed

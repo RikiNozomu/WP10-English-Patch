@@ -36,7 +36,7 @@ def put(r,k):
     v=int.from_bytes(r,'little')&~(31<<pb)&~(31<<ps)|k[2]<<pb|k[5]<<ps
     return v.to_bytes(len(r),'little')
 # table size -> id prefix, offset of the two name fields, of the two reading fields
-TAB={(4501,72):('',(20,37),(54,63)),(49,140):('C',(48,65),(82,91)),(2047,56):('J',(4,21),(38,47))}
+TAB={(4501,72):('',(20,37),(54,63)),(49,140):('C',(48,65),(82,91)),(2047,56):('J',(4,21),(38,47)),(38,204):('F',16,29)}
 def cut(e,split):  # two fields of 16 letters, second one starts with the space; split = surname and given name have their own box
     k=e.rfind(' ') if split else e.rfind(' ',0,17) if len(e)>16 else 16
     if k<0: k=16
@@ -64,11 +64,17 @@ def main(src,out,*tsv):
         d=open(p,'rb').read(); i=int(os.path.basename(p)[:4])
         size=struct.unpack_from('<II',d,4) if d[:4]==b'8MAG' else 0
         if size not in TAB: continue
-        pre,(n1,n2),rd=TAB[size]
+        pre,nm,rd=TAB[size]
         for id_,old,real,en,read,silk,*_ in L:
             if re.match('[A-Z]?',id_)[0]!=pre: continue
-            a=12+size[1]*int(id_.lstrip('CJ')); r=d[a:a+size[1]]; co=z(r[100:114]) if pre=='C' else ''
+            a=12+size[1]*int(id_.lstrip('CJF')); r=d[a:a+size[1]]; co=z(r[100:114]) if pre=='C' else ''
+            if pre=='F':  # farm: one 12-byte name, one 15-byte reading
+                k=enc_kana(read); assert old==z(r[nm:nm+12]) and len(en)<12 and len(k)<16,(i,id_,old)
+                P+=[[i,a+nm,F(en,12)],[i,a+rd,(k+b'\0'*(15-len(k))).hex()]]; continue
+            n1,n2=nm
             assert old==(co or z(r[n1:n1+17])+z(r[n2:n2+17])),(i,id_,old)
+            en,_,boss=en.partition('|')  # representative of a club
+            if boss: assert co; P+=[[i,a+k,F(x,17)] for k,x in zip((n1,n2),cut(boss,'J'))]
             if en!='-':
                 if co: assert len(en)<12,en; P.append([i,a+100,F(en,30)])
                 else: x,y=cut(en,pre); P+=[[i,a+n1,F(x,17)],[i,a+n2,F(y,17)]]

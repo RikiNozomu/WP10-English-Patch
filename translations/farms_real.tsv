@@ -1,0 +1,27 @@
+# real farms and stallion stations, after morichan.com WP10 2026; same columns as owners_real.tsv, id = F + row in the 38x204 table, English max 11 letters (the game adds Ranch/Farm/Stud), one reading
+# 日高 and 門別 already have their real names; ピュアスノー, 鳳凰, カブト, 萩ノ鈴 and セシル are not on the list
+F0	メイジ	メジロ牧場	Mejiro	メジロ	-	-		
+F1	平山	栄進牧場	Eishin	エイシン	-	-		
+F3	谷山	谷川牧場	Tanikawa	タニカワ	-	-		
+F4	萩原	荻伏牧場	Ogifushi	オギフシ	-	-		
+F5	大河	大樹ファーム	Taiki	タイキ	-	-		
+F6	長村畜産	中村畜産牧場	Nakamura	ナカムラチクサン	-	-		
+F8	新冠ＢＣ	ＣＢスタッド	CB	シービー	-	-		
+F10	川下越夫	川上悦夫牧場	Kawakami E.	カワカミエツオ	-	-		
+F11	サウスヒル	ノースヒルズ	North Hills	ノースヒルズ	-	-		
+F12	ランド	グランド牧場	Grand	グランド	-	-		
+F13	吉野白老	白老ファーム	Shiraoi	シラオイ	-	-		
+F14	おりも	えりも牧場	Erimo	エリモ	-	-		
+F15	ビッグフット	ビッグレッドファーム	Big Red	ビッグレッド	-	-		
+F16	フジコウ	トウショウ牧場	Tosho	トウショウ	-	-		
+F17	静内軽種馬	ＪＢＢＡ静内種馬場	JBBA	ニホンケイシュバシズナイ	-	-		
+F18	吉野ノーザン	ノーザンファーム	Northern	ノーザン	-	-		
+F19	吉野安平	社台ファーム	Shadai	シャダイ	-	-		
+F21	シム	シンボリ牧場	Symboli	シンボリ	-	-		
+F22	西谷	西山牧場	Nishiyama	ニシヤマ	-	-		
+F23	下河内	下河辺牧場	Shimokobe	シモコウベ	-	-		
+F24	ドーレー	ダーレー・ジャパン・ファーム	Darley	ダーレー	-	-		
+F25	万代	千代田牧場	Chiyoda	チヨダ	-	-		
+F26	ジェイエム	ケイアイファーム	Keiai	ケイアイ	-	-		
+F27	ポカポカ	パカパカファーム	Paca Paca	パカパカ	-	-		
+F28	山岡	錦岡牧場	Nishikioka	ニシキオカ	-	-		
